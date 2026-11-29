@@ -76,4 +76,12 @@ $('submitTask').innerHTML=list.map(t=>`<option value="${t.id}">${esc(t.title)}</
 async function submitWork(){let id=Number($('submitTask').value),task=db.tasks.find(t=>t.id===id),file=$('workPhoto').files[0];if(!task)return alert('No task selected.');if(!file)return alert('Choose a photo of your completed work.');if(!file.type.startsWith('image/'))return alert('Please choose an image.');if(file.size>3*1024*1024)return alert('For this demo, choose an image smaller than 3 MB.');let photo=await fileData(file);db.submissions.unshift({taskId:id,task:task.title,student:me.name,username:me.username,note:v('workNote'),photo,time:new Date().toLocaleString(),comments:[]});save();$('workPhoto').value='';$('workNote').value='';openApp();setTab('gallery');alert('Your work photo was submitted in this demo.');}
 function renderGallery(){let items=db.submissions.filter(s=>me.role!=='student'||s.username===me.username);$('gallery').innerHTML=items.length?items.map((s,i)=>`<div class="submission"><div class="row between"><b>${esc(s.student)}</b><span class="muted">${esc(s.time)}</span></div><div class="muted">Task: ${esc(s.task)}</div>${s.photo?`<img alt="Student work submission" src="${s.photo}">`:''}<p>${esc(s.note)}</p>${s.comments.map(c=>`<div class="comment"><b>${esc(c.author)}:</b> ${esc(c.text)}</div>`).join('')}<div class="row"><input id="gc${i}" placeholder="Write feedback or comment..." style="flex:1;min-width:150px"><button class="small" onclick="commentWork(${i})">Comment</button></div></div>`).join(''):'<div class="empty">No work photos shared yet.</div>'}
 function commentWork(i){let items=db.submissions.filter(s=>me.role!=='student'||s.username===me.username),s=items[i],inp=$('gc'+i),txt=inp.value.trim();if(!txt)return;s.comments.push({author:me.name,text:txt});save();renderGallery()}
-</script></body></html>
+</script></body></html>const firebaseConfig = {
+  apiKey: "AIzaSyAp20BRpczss98NEsvQZtzMet2wtlx9P6w",
+  authDomain: "campus-circle-27d01.firebaseapp.com",
+  databaseURL: "https://campus-circle-27d01-default-rtdb.firebaseio.com",
+  projectId: "campus-circle-27d01",
+  storageBucket: "campus-circle-27d01.firebasestorage.app",
+  messagingSenderId: "267982323598",
+  appId: "1:267982323598:web:5cf7a430296001d1e42edf"
+};
