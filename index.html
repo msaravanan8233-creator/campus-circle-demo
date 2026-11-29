@@ -51,6 +51,9 @@
 </section>
 <footer class="foot">Campus Circle · Mobile-first concept prototype</footer>
 </main>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 const KEY='campusCircleV2';let db=JSON.parse(localStorage.getItem(KEY)||'{"school":null,"users":[],"requests":[],"tasks":[],"submissions":[]}'),me=null,tab='tasks';
 const $=id=>document.getElementById(id),v=id=>$(id).value.trim(),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
